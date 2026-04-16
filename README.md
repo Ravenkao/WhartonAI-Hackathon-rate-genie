@@ -1,10 +1,29 @@
-# WAIAI Hack-AI-thon
+# RateGenie Backend MVP
 
-## Remember!
-1. Create a .gitignore
-2. Do not Share you API Key or have it open in your Repo
-3. Do not change or remove the MIT license
-4. Edit this Readme anyway you would like
+## Setup
 
-## More Info
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/62ykpBfA)
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Run API
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+## Run gap analysis directly
+
+```bash
+python -m backend.run_gap_analysis <property_id>
+python -m backend.run_gap_analysis <property_id> 2025-01-01
+```
+
+## Environment
+
+- `OPENAI_API_KEY`: required for live question generation
+- `OPENAI_MODEL`: optional, defaults to `gpt-5-mini`
+
+If `OPENAI_API_KEY` is missing, the API falls back to heuristic question templates from the top-ranked gaps.

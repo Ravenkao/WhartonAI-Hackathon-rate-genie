@@ -1,0 +1,105 @@
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+
+from backend.data_loader import get_property_context
+from backend.gap_analysis import score_topics
+from backend.models import (
+    GenerateQuestionsRequest,
+    GenerateQuestionsResponse,
+    GapQuestion,
+    SubmitResponsesRequest,
+    SubmitResponsesResponse,
+)
+from backend.question_generator import generate_questions
+
+
+app = FastAPI(title="RateGenie Backend", version="0.1.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/health")
+def healthcheck() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.post("/generate-questions", response_model=GenerateQuestionsResponse)
+def generate_questions_endpoint(payload: GenerateQuestionsRequest) -> GenerateQuestionsResponse:
+    try:
+        property_row, reviews = get_property_context(payload.property_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    scored = score_topics(
+        property_row=property_row,
+        reviews=reviews,
+        current_review_text=payload.review_text or "",
+        renovation_date=payload.renovation_date,
+    )
+    top_gaps = [
+        {
+            "topic": item.topic,
+            "score": item.final_score,
+            "reason": item.reason,
+            "layer_1_recency": item.layer_1_recency,
+            "layer_2_decay_multiplier": item.layer_2_decay_multiplier,
+            "layer_3_renovation_multiplier": item.layer_3_renovation_multiplier,
+            "missingness": item.missingness,
+            "conflict": item.conflict,
+            "answerability": item.answerability,
+            "review_relevance": item.review_relevance,
+            "evidence": item.evidence,
+        }
+        for item in scored[:2]
+    ]
+    questions_payload = generate_questions(
+        property_id=payload.property_id,
+        property_row=property_row,
+        top_gaps=top_gaps,
+        current_review_text=payload.review_text or "",
+        current_review_title=payload.review_title or "",
+        recent_reviews=reviews,
+    )
+    return GenerateQuestionsResponse(
+        property_id=payload.property_id,
+        gaps=top_gaps,
+        questions=[GapQuestion(**question) for question in questions_payload],
+    )
+
+
+@app.post("/submit-responses", response_model=SubmitResponsesResponse)
+def submit_responses_endpoint(payload: SubmitResponsesRequest) -> SubmitResponsesResponse:
+    try:
+        property_row, reviews = get_property_context(payload.property_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    scored = score_topics(property_row=property_row, reviews=reviews)
+    packaged_before = [
+        {
+            "topic": item.topic,
+            "score": item.final_score,
+            "reason": item.reason,
+            "last_mention_date": item.evidence["last_mention_date"],
+        }
+        for item in scored[:2]
+    ]
+    packaged_after = [
+        {
+            "topic": item.topic,
+            "raw_text": item.raw_text,
+            "date": item.submitted_at.isoformat(),
+        }
+        for item in payload.responses
+    ]
+    return SubmitResponsesResponse(
+        property_id=payload.property_id,
+        packaged_before=packaged_before,
+        packaged_after=packaged_after,
+    )
