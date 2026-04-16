@@ -60,13 +60,13 @@ def _select_weighted_gaps(scored_items, limit: int = 2) -> list[dict]:
         return random.choices(candidates, weights=weights, k=1)[0]
 
     selected_items = []
-    policy_or_amenity = pick_from_group({"policy", "amenity"})
-    if policy_or_amenity:
-        selected_items.append(policy_or_amenity)
-
     service = pick_from_group({"service"})
     if service and service not in selected_items:
         selected_items.append(service)
+
+    policy_or_amenity = pick_from_group({"policy", "amenity"})
+    if policy_or_amenity and policy_or_amenity not in selected_items:
+        selected_items.append(policy_or_amenity)
 
     if len(selected_items) < limit:
         for item in scored_items:

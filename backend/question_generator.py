@@ -30,9 +30,9 @@ def _clean_question_text(question: str, question_type: str) -> str:
         question = question.replace("how often did housekeeping clean your room", "how satisfied were you with housekeeping")
         question = question.replace("How often did housekeeping clean your room", "How satisfied were you with housekeeping")
         if re.search(r"\brate\b.*housekeeping", question, flags=re.IGNORECASE):
-            question = "How satisfied were you with housekeeping?"
+            question = "How satisfied were you with room cleaning and towel service?"
         elif re.search(r"\brate\b.*front desk", question, flags=re.IGNORECASE):
-            question = "How helpful was the front desk?"
+            question = "How helpful was the front desk with questions or requests?"
         question = re.sub(r"\brate\s+", "", question, flags=re.IGNORECASE)
     question = re.sub(r"\s+([?.!])", r"\1", question)
     question = re.sub(r"\s{2,}", " ", question).strip()
@@ -119,11 +119,11 @@ def generate_questions(
                     '{"questions":[{"id":"q1","type":"yes_no","question":"..."},{"id":"q2","type":"scale","question":"..."}]}. '
                     "Questions must be short, concrete, and specific to each selected topic. "
                     "Avoid open-ended phrasing like 'how was', 'what did', 'can you describe', or 'tell us'. "
-                    "Ask single-intent yes/no or simple confirmation questions only. "
-                    "Do not ask two-part questions. Avoid using 'and' to combine multiple asks. "
-                    "Do not combine availability with price, fees, quality, or detailed policy in the same question. "
+                    "For yes_no questions, ask single-intent confirmation questions only. "
+                    "For scale questions, ask about quality, helpfulness, satisfaction, or usefulness of a specific service. "
+                    "Do not combine availability with price, fees, quality, or detailed policy in the same yes_no question. "
                     "Prefer questions that validate listing accuracy or amenity availability over general experience quality. "
-                    "Avoid bland wording when a more specific listing-validation question is possible. "
+                    "For service topics, avoid bland wording; tie the question to the concrete service category. "
                     "Never mention '1-5', 'one to five', 'scale', or parenthetical rating labels. "
                     "For service topics, ask about satisfaction/helpfulness/quality, not frequency. "
                     "Do not begin service questions with 'Rate'. "
@@ -146,13 +146,17 @@ def generate_questions(
         for index, question in enumerate(questions[:2], start=1):
             if not question.get("question"):
                 continue
+            selected_gap = top_gaps[index - 1]
+            question_text = question["question"]
+            if selected_gap.get("evidence", {}).get("group") == "service":
+                question_text = selected_gap["evidence"]["question_hint"]
             normalized.append(
                 {
                     "id": f"q{index}",
-                    "type": _question_type_for_gap(top_gaps[index - 1]),
+                    "type": _question_type_for_gap(selected_gap),
                     "question": _clean_question_text(
-                        question["question"],
-                        _question_type_for_gap(top_gaps[index - 1]),
+                        question_text,
+                        _question_type_for_gap(selected_gap),
                     ),
                 }
             )

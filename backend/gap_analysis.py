@@ -93,21 +93,57 @@ TOPIC_CONFIG: dict[str, dict[str, Any]] = {
     },
     "front_desk_service": {
         "group": "service",
-        "fields": ["property_amenity_guest_services"],
+        "fields": ["property_amenity_guest_services", "check_in_instructions"],
         "keywords": ["staff", "front desk", "reception", "service", "helpful", "rude", "friendly"],
-        "importance": 3.5,
+        "importance": 4.5,
         "decay_rate": 0.80,
         "answerability": 5.0,
-        "question_hint": "How helpful was the front desk?",
+        "question_hint": "How helpful was the front desk with questions or requests?",
     },
     "housekeeping_service": {
         "group": "service",
         "fields": ["property_amenity_guest_services"],
-        "keywords": ["housekeeping", "cleaning", "cleaned", "towels", "room service", "maid"],
-        "importance": 3.5,
+        "keywords": ["housekeeping", "cleaned", "towels", "maid", "bedsheets"],
+        "importance": 4.5,
         "decay_rate": 0.85,
         "answerability": 5.0,
-        "question_hint": "How satisfied were you with housekeeping?",
+        "question_hint": "How satisfied were you with room cleaning and towel service?",
+    },
+    "laundry_dry_cleaning_service": {
+        "group": "service",
+        "fields": ["property_amenity_guest_services", "property_amenity_family_friendly"],
+        "keywords": ["dry cleaning", "laundry"],
+        "importance": 3.5,
+        "decay_rate": 0.70,
+        "answerability": 3.5,
+        "question_hint": "How useful was laundry or dry cleaning support?",
+    },
+    "luggage_or_concierge_service": {
+        "group": "service",
+        "fields": ["property_amenity_guest_services"],
+        "keywords": ["luggage", "concierge", "tour", "ticket", "porter", "bellhop"],
+        "importance": 4.0,
+        "decay_rate": 0.75,
+        "answerability": 4.0,
+        "question_hint": "How helpful was luggage, concierge, or local guidance support?",
+    },
+    "room_service": {
+        "group": "service",
+        "fields": ["property_amenity_food_and_drink"],
+        "keywords": ["room service"],
+        "importance": 4.0,
+        "decay_rate": 0.80,
+        "answerability": 4.0,
+        "question_hint": "How satisfied were you with room service or dining support?",
+    },
+    "business_service": {
+        "group": "service",
+        "fields": ["property_amenity_business_services"],
+        "keywords": ["business center", "meeting", "conference", "computer station", "workspace"],
+        "importance": 3.5,
+        "decay_rate": 0.70,
+        "answerability": 3.0,
+        "question_hint": "How useful were the business or meeting services?",
     },
 }
 
@@ -157,6 +193,11 @@ def _missingness_score(property_row: dict[str, Any], fields: list[str]) -> float
     total = max(1, len(values))
     raw = (missing * 5 + weak * 3) / total
     return min(5.0, round(raw, 2))
+
+
+def _metadata_mentions(property_row: dict[str, Any], fields: list[str], keywords: list[str]) -> bool:
+    text = " ".join(_to_text(property_row.get(field, "")) for field in fields).lower()
+    return any(keyword in text for keyword in keywords)
 
 
 def _conflict_score(reviews: list[dict[str, Any]], keywords: list[str]) -> float:
@@ -244,6 +285,8 @@ def score_topics(
     for topic, config in TOPIC_CONFIG.items():
         fields = config["fields"]
         keywords = config["keywords"]
+        if config["group"] == "service" and not _metadata_mentions(property_row, fields, keywords):
+            continue
 
         last_mention_date, layer_3_multiplier = _last_mention_date(reviews, keywords, renovation_date)
         layer_1 = _recency_score(last_mention_date, latest_review_date)
