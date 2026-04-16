@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Trips | Rate Genie</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Be+Vietnam+Pro', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error": "#ffffff",
+                      "outline": "#747782",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#332000",
+                      "surface-container-high": "#e8e8e8",
+                      "surface-container-highest": "#e2e2e2",
+                      "secondary-fixed-dim": "#bdc5e9",
+                      "surface": "#f9f9f9",
+                      "on-primary-fixed-variant": "#1a438e",
+                      "primary": "#002155",
+                      "background": "#f9f9f9",
+                      "surface-variant": "#e2e2e2",
+                      "on-secondary-fixed": "#111a35",
+                      "tertiary-fixed": "#ffdeae",
+                      "inverse-surface": "#2f3131",
+                      "surface-container-low": "#f3f3f3",
+                      "on-primary-container": "#7fa1f2",
+                      "on-primary-fixed": "#001945",
+                      "primary-fixed": "#d9e2ff",
+                      "on-secondary": "#ffffff",
+                      "secondary": "#555d7c",
+                      "on-tertiary-fixed": "#281800",
+                      "on-tertiary-fixed-variant": "#604100",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-container": "#4f3400",
+                      "on-background": "#1a1c1c",
+                      "surface-bright": "#f9f9f9",
+                      "surface-tint": "#375ca8",
+                      "secondary-container": "#d0d9fd",
+                      "on-surface-variant": "#434651",
+                      "secondary-fixed": "#dbe1ff",
+                      "on-surface": "#1a1c1c",
+                      "on-error-container": "#93000a",
+                      "inverse-on-surface": "#f1f1f1",
+                      "on-secondary-fixed-variant": "#3d4663",
+                      "surface-container": "#eeeeee",
+                      "inverse-primary": "#b0c6ff",
+                      "surface-dim": "#dadada",
+                      "on-tertiary-container": "#d99600",
+                      "primary-fixed-dim": "#b0c6ff",
+                      "primary-container": "#003580",
+                      "surface-container-lowest": "#ffffff",
+                      "outline-variant": "#c4c6d3",
+                      "tertiary-fixed-dim": "#ffba3f",
+                      "on-secondary-container": "#555e7d",
+                      "error": "#ba1a1a",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              }
+            },
+          }
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-8 h-20 max-w-[1440px] mx-auto relative">
+<div class="text-2xl font-bold tracking-tighter text-blue-900 dark:text-white">Rate Genie</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-['Be_Vietnam_Pro'] font-medium text-sm tracking-tight text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors" href="#">Explore</a>
+<a class="font-['Be_Vietnam_Pro'] font-medium text-sm tracking-tight text-blue-900 dark:text-white border-b-2 border-blue-900 dark:border-white pb-1" href="#">Trips</a>
+<a class="font-['Be_Vietnam_Pro'] font-medium text-sm tracking-tight text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors" href="#">Concierge</a>
+<a class="font-['Be_Vietnam_Pro'] font-medium text-sm tracking-tight text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors" href="#">Saved</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full transition-all cursor-pointer active:scale-95">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full transition-all cursor-pointer active:scale-95">language</button>
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-outline-variant/20">
+<img alt="User profile" data-alt="close-up portrait of a smiling young professional man with short dark hair in a clean studio setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv-uefBXL6kIIj2wx-FEeN6vmwzpOlxPdKstgHMVboBQYU7t33gsvD8A8KxEVKlyab0DqRpzeb7BidVGl956OPQSDLcSb1xiR-zNjc4_HgNRfGyeGpbpIyUd-lTVfPenS_pIErKJZE4eACRQoJai6Bc4uLBgCUykqi1_PGnItdOBtrsWORDe19XiCfUK2pPBEtp3gw2nuSe478cllkDMF628BUARN4Nx70plOKY4YVbxvpeiQJ6rUdB-BaAMIMT8ug3ZZR9OBGZNkZ"/>
+</div>
+</div>
+<div class="bg-slate-100/50 dark:bg-slate-800/50 h-[1px] w-full absolute bottom-0 left-0"></div>
+</div>
+</nav>
+<main class="pt-32 pb-20 px-8 max-w-[1440px] mx-auto">
+<!-- Header Section -->
+<header class="mb-12">
+<h1 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tighter text-primary mb-2">My Trips</h1>
+<p class="text-on-surface-variant text-lg">Manage your past adventures and upcoming journeys.</p>
+</header>
+<!-- Awaiting Review Section (Priority Card) -->
+<section class="mb-16">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">stars</span>
+<h2 class="text-xl font-headline font-bold text-primary">Pending Reviews</h2>
+</div>
+<!-- Priority Card: Holiday Inn Toronto -->
+<div class="relative group overflow-hidden rounded-lg bg-surface-container-lowest shadow-sm transition-all hover:shadow-lg border border-outline-variant/10">
+<div class="flex flex-col lg:flex-row h-full">
+<div class="lg:w-2/5 relative h-64 lg:h-auto overflow-hidden">
+<img alt="Holiday Inn Toronto" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Modern high-rise hotel exterior in Toronto during twilight with city lights reflecting in glass windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApM7t1K9P5Jfr7m7S1U6v9Fl1JyGYseRBEf8pfNBNNEqJi24OtcDGQS1u3x0fH1YnqiunsEzRysuc3yCFbhVijDc_r7qcDGosEaQdK2SvuTpt9ikv8bIB36kA01LdPNNMQDB_91ApxGJcfbj9C_U4CcmQzc31FW5ywXYZuJsTg7pXLd38-kGzDfsOoXNa567sXwHVxvCxirq_tZ6PszIh-ONPeZXrQivJvGhejNEXwppAgxMEcS0d6Yk9Tw4uEaYsfALug4RudIKKq"/>
+<div class="absolute top-4 left-4">
+<span class="px-4 py-1.5 bg-tertiary-fixed text-on-tertiary-fixed text-xs font-label font-bold tracking-widest uppercase rounded-full shadow-sm animate-pulse">Awaiting Review</span>
+</div>
+</div>
+<div class="lg:w-3/5 p-8 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-3xl font-headline font-bold text-primary mb-1">Holiday Inn Toronto</h3>
+<p class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                        Downtown Centre, Toronto, Canada
+                                    </p>
+</div>
+<div class="text-right">
+<span class="block text-sm font-label text-outline uppercase tracking-wider">Stayed</span>
+<span class="text-primary font-bold">Oct 12 - Oct 15, 2023</span>
+</div>
+</div>
+<p class="text-on-surface-variant max-w-2xl mb-8 leading-relaxed">We hope you enjoyed your stay at the heart of the city. Your feedback helps us curate better experiences for the Rate Genie community.</p>
+</div>
+<div class="flex flex-wrap gap-4 items-center">
+<button class="bg-primary-container text-white px-8 py-3.5 rounded-full font-bold hover:opacity-90 transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined">rate_review</span>
+                                Write a Review
+                            </button>
+<button class="px-8 py-3.5 rounded-full font-bold text-primary border border-outline-variant/30 hover:bg-surface-container-low transition-all">
+                                View Receipt
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Completed Trips Section -->
+<section>
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-2xl font-headline font-bold text-primary mb-1">Completed Trips</h2>
+<p class="text-on-surface-variant">Memories from your last 12 months of travel.</p>
+</div>
+<div class="hidden md:flex bg-surface-container p-1 rounded-full border border-outline-variant/10">
+<button class="px-6 py-2 rounded-full bg-surface-container-lowest text-primary font-bold shadow-sm text-sm">Grid View</button>
+<button class="px-6 py-2 rounded-full text-on-surface-variant font-medium text-sm hover:text-primary">List View</button>
+</div>
+</div>
+<!-- Bento Grid / Asymmetric Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Trip Card 1: Tokyo -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/10 transition-all hover:shadow-xl">
+<div class="relative h-64 overflow-hidden">
+<img alt="Tokyo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Cinematic night view of Shinjuku, Tokyo with glowing neon signs and busy street crossing in rain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5SdvAJ5UheLLSImK7lch74UimcO430S4NZABxZlVRPeGglW45_zqMuec87ZfxllnZfZugvQLVsVMjEgxcFjjDLrELT3dp1aGuCOkcAyUXBOw1b9iM6o2VCZ7q1sqDMaHVZ-C4gCSzpmudFbJvlkECvoUx4sY_BZvRUGtTp2L8Tqjh9Eh2ZxqvOACelG2pjkDLzVZ6I8BvSxoTA2K4veKwiDVKcJpQwqKfmah9kskcRFC4OBvknFfmtRi8Qq5QZZ6SCkHoyw_tMgKH"/>
+<div class="absolute bottom-4 left-4">
+<div class="backdrop-blur-md bg-white/80 px-4 py-2 rounded-lg flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-xs font-label font-bold text-primary uppercase tracking-tighter">Verified Stay</span>
+</div>
+</div>
+</div>
+<div class="p-6">
+<span class="text-xs font-label font-bold text-outline uppercase tracking-widest mb-2 block">September 2023</span>
+<h3 class="text-xl font-headline font-bold text-primary mb-2">Park Hyatt Shinjuku</h3>
+<p class="text-on-surface-variant text-sm mb-6">6 Nights • Luxury Suite • Solo Traveler</p>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/10">
+<span class="text-primary font-bold">$3,420.00</span>
+<button class="text-primary-container font-bold text-sm hover:underline">Rebook</button>
+</div>
+</div>
+</div>
+<!-- Trip Card 2: Paris -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/10 transition-all hover:shadow-xl">
+<div class="relative h-64 overflow-hidden">
+<img alt="Paris" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Classic Parisian balcony overlooking a quiet cobblestone street with the Eiffel Tower in the far background under a soft blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0VbfE6GeAWpI4RpldXpDhSQmAfVrkCyBVpSaqQ6I6CccMjJmERhOqc-_1E6w68CEEpg6zJVNz_jdkvX1NRASn669Z99Gdr8RANckUNpV06al_6T-cxtXdFW9Q_41W3iWC0ygklV5qW-xRnFg9Xdpm2pJjUYqYWDXMbKTlf3jHyxsxMycQ3-pZk_iDlFdcYl18wOHOcsfbap_TK5TgEum5gJuOoNquwVA76QNUOueTZIrcBf0bGGoBO5WGa9NCaAP4XEvCw9rzZqMj"/>
+</div>
+<div class="p-6">
+<span class="text-xs font-label font-bold text-outline uppercase tracking-widest mb-2 block">August 2023</span>
+<h3 class="text-xl font-headline font-bold text-primary mb-2">Hôtel de Crillon</h3>
+<p class="text-on-surface-variant text-sm mb-6">4 Nights • Executive Room • Couple</p>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/10">
+<span class="text-primary font-bold">$2,150.00</span>
+<button class="text-primary-container font-bold text-sm hover:underline">Rebook</button>
+</div>
+</div>
+</div>
+<!-- Trip Card 3: Amalfi -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/10 transition-all hover:shadow-xl">
+<div class="relative h-64 overflow-hidden">
+<img alt="Amalfi" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Stunning cliffside view of Amalfi Coast with colorful houses stacked over deep blue Mediterranean sea at sunset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCykY2aMtQM-9R6y8hcwSAiMpUc9ERvgKBl4PZuPaiGiECVbc9aFF44IoOCDg1OhnLe_HhyRVl7WLE5X8XIMey4LtJ6B55w3IjyNiNkXhW97i0mcoCwf79518OVwdu0jrsbtY45l5bqtKoZyg06wvsUhli0IMLzMtzfQj42AwDZajA658vqSMkj4IqcUKU7aBlVRmh04Hr8tSJ0uV82jwNFuIAcJLq8xUhfwZZJ8UUPrDJ9EBzUcbLotSUd6SQtj-g1V7hAxzKRIAH2"/>
+<div class="absolute bottom-4 left-4">
+<div class="backdrop-blur-md bg-white/80 px-4 py-2 rounded-lg flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-xs font-label font-bold text-primary uppercase tracking-tighter">Verified Stay</span>
+</div>
+</div>
+</div>
+<div class="p-6">
+<span class="text-xs font-label font-bold text-outline uppercase tracking-widest mb-2 block">June 2023</span>
+<h3 class="text-xl font-headline font-bold text-primary mb-2">Belmond Hotel Caruso</h3>
+<p class="text-on-surface-variant text-sm mb-6">7 Nights • Villa • Family Trip</p>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/10">
+<span class="text-primary font-bold">$8,900.00</span>
+<button class="text-primary-container font-bold text-sm hover:underline">Rebook</button>
+</div>
+</div>
+</div>
+<!-- Trip Card 4: New York -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/10 transition-all hover:shadow-xl">
+<div class="relative h-64 overflow-hidden">
+<img alt="New York" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Dramatic high-angle view of Central Park surrounded by Manhattan skyscrapers with golden autumn foliage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkKayVkgSIKmb4P9EWdn3QU1T9-zSzut4nyBwnQYGRcQUzcXUyFc1bzB1HzLP94qw72yVKr4fgU3836pzNqHUpm1aEZ4VRUJZabevvuOrAhZa2B-Hi3MYBnTnU-eP6d6f3y3cPowV-f4d3ck0JpE7vmhI3iXJrEa-adlBhwpEzJE-FkCLxqmetOjDkJGhu0YWJy4HraPvlcmWLZiYFMh9Tb74dyKXEWJ5Pd3yYn3-LpctwoCDPwFqRXGcKEbM-8uypXtqVH3ZQ_2fj"/>
+</div>
+<div class="p-6">
+<span class="text-xs font-label font-bold text-outline uppercase tracking-widest mb-2 block">May 2023</span>
+<h3 class="text-xl font-headline font-bold text-primary mb-2">The Beekman</h3>
+<p class="text-on-surface-variant text-sm mb-6">3 Nights • Corner King • Business</p>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/10">
+<span class="text-primary font-bold">$1,280.00</span>
+<button class="text-primary-container font-bold text-sm hover:underline">Rebook</button>
+</div>
+</div>
+</div>
+<!-- Trip Card 5: Iceland -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/10 transition-all hover:shadow-xl">
+<div class="relative h-64 overflow-hidden">
+<img alt="Iceland" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Ethereal landscape of a black sand beach in Iceland with crashing white waves and monolithic basalt stacks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuLFfBNCPAXRidXI6mRq27oq3O7EKZ5xiwH530ybW7WLgb8evQ6LflENsiq3WVfvcUAOswlDraX5v9fBO6U9om0RjQCnqiGhtQbtLk_mPUMKQ-02Gm_OHuwgsXGoteanftBtlLf9UYRiwO6iO8EAKjj4C3UOUAQ_Ejc5HbpmBv0II22gv6Ql311_GzaiEchVn0TlRZDav-Mquy5XB5Ree0FPogIu89QnSGpLcZ7VFLyj8ExeIwo7QVJcYzTqmpoo9SnfwPflc4BzwE"/>
+</div>
+<div class="p-6">
+<span class="text-xs font-label font-bold text-outline uppercase tracking-widest mb-2 block">March 2023</span>
+<h3 class="text-xl font-headline font-bold text-primary mb-2">The Retreat at Blue Lagoon</h3>
+<p class="text-on-surface-variant text-sm mb-6">5 Nights • Moss Suite • Wellness</p>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/10">
+<span class="text-primary font-bold">$4,500.00</span>
+<button class="text-primary-container font-bold text-sm hover:underline">Rebook</button>
+</div>
+</div>
+</div>
+<!-- Trip Card 6: Singapore -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/10 transition-all hover:shadow-xl">
+<div class="relative h-64 overflow-hidden">
+<img alt="Singapore" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Futuristic architectural view of Marina Bay Sands in Singapore with Gardens by the Bay supertrees in foreground" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj7ZxUQekRqeK8aZ_owmwRBsPiBFxvRJNtR1Hyv6Vj7qGn8dbJbYGmgQjGIaTLdSdeX14HWospjcDbsQTOpNUUUDc6kw_Hla7euq08V9rxw3h1Mgyjj6nrgV5-J_gkD3WsyoYw-gZX7bkdSrHSulQvfUxPUeame-SplFEg6vykA8Yyf70XufPm2S4diPzMLjgreQgrWuJ5Sz3GAPGaxCSLRxUd8lrty1IsENvOa-DgL2PWqSbXrijNIjRpvTM0LQyRYqJExbWFbyBg"/>
+</div>
+<div class="p-6">
+<span class="text-xs font-label font-bold text-outline uppercase tracking-widest mb-2 block">January 2023</span>
+<h3 class="text-xl font-headline font-bold text-primary mb-2">Marina Bay Sands</h3>
+<p class="text-on-surface-variant text-sm mb-6">2 Nights • Premier Room • Business</p>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/10">
+<span class="text-primary font-bold">$1,050.00</span>
+<button class="text-primary-container font-bold text-sm hover:underline">Rebook</button>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-16 text-center">
+<button class="px-12 py-4 bg-surface-container text-primary font-bold rounded-full hover:bg-surface-container-high transition-all active:scale-95">
+                    Load More Trips
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-900 w-full py-12 px-8 border-t border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="font-bold text-lg text-blue-900 dark:text-white">Rate Genie</div>
+<div class="flex flex-wrap justify-center gap-8 font-['Be_Vietnam_Pro'] text-sm text-slate-600 dark:text-slate-400">
+<a class="text-slate-500 hover:text-blue-700 dark:hover:text-blue-300 underline decoration-blue-900/20 dark:decoration-blue-200/20 transition-all" href="#">About Us</a>
+<a class="text-slate-500 hover:text-blue-700 dark:hover:text-blue-300 underline decoration-blue-900/20 dark:decoration-blue-200/20 transition-all" href="#">Terms of Service</a>
+<a class="text-slate-500 hover:text-blue-700 dark:hover:text-blue-300 underline decoration-blue-900/20 dark:decoration-blue-200/20 transition-all" href="#">Privacy Policy</a>
+<a class="text-slate-500 hover:text-blue-700 dark:hover:text-blue-300 underline decoration-blue-900/20 dark:decoration-blue-200/20 transition-all" href="#">Accessibility</a>
+<a class="text-slate-500 hover:text-blue-700 dark:hover:text-blue-300 underline decoration-blue-900/20 dark:decoration-blue-200/20 transition-all" href="#">Cookie Settings</a>
+</div>
+<div class="font-['Be_Vietnam_Pro'] text-sm text-slate-600 dark:text-slate-400">
+                © 2024 Voyager Curated Travels. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

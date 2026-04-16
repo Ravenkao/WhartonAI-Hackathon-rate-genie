@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "outline": "#747782",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#332000",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-container-highest": "#e2e2e2",
+                        "secondary-fixed-dim": "#bdc5e9",
+                        "surface": "#f9f9f9",
+                        "on-primary-fixed-variant": "#1a438e",
+                        "primary": "#002155",
+                        "background": "#f9f9f9",
+                        "surface-variant": "#e2e2e2",
+                        "on-secondary-fixed": "#111a35",
+                        "tertiary-fixed": "#ffdeae",
+                        "inverse-surface": "#2f3131",
+                        "surface-container-low": "#f3f3f3",
+                        "on-primary-container": "#7fa1f2",
+                        "on-primary-fixed": "#001945",
+                        "primary-fixed": "#d9e2ff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#555d7c",
+                        "on-tertiary-fixed": "#281800",
+                        "on-tertiary-fixed-variant": "#604100",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#4f3400",
+                        "on-background": "#1a1c1c",
+                        "surface-bright": "#f9f9f9",
+                        "surface-tint": "#375ca8",
+                        "secondary-container": "#d0d9fd",
+                        "on-surface-variant": "#434651",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-surface": "#1a1c1c",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-secondary-fixed-variant": "#3d4663",
+                        "surface-container": "#eeeeee",
+                        "inverse-primary": "#b0c6ff",
+                        "surface-dim": "#dadada",
+                        "on-tertiary-container": "#d99600",
+                        "primary-fixed-dim": "#b0c6ff",
+                        "primary-container": "#003580",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c4c6d3",
+                        "tertiary-fixed-dim": "#ffba3f",
+                        "on-secondary-container": "#555e7d",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Be Vietnam Pro"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Be Vietnam Pro"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none h-20">
+<div class="flex justify-between items-center px-8 h-full max-w-[1440px] mx-auto">
+<div class="text-2xl font-bold tracking-tighter text-blue-900 dark:text-white">Rate Genie</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-['Be_Vietnam_Pro'] font-medium text-sm tracking-tight text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors" href="#">Explore</a>
+<a class="font-['Be_Vietnam_Pro'] font-medium text-sm tracking-tight text-blue-900 dark:text-white border-b-2 border-blue-900 dark:border-white pb-1" href="#">Trips</a>
+<a class="font-['Be_Vietnam_Pro'] font-medium text-sm tracking-tight text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors" href="#">Concierge</a>
+<a class="font-['Be_Vietnam_Pro'] font-medium text-sm tracking-tight text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors" href="#">Saved</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full transition-all cursor-pointer active:scale-95">
+<span class="material-symbols-outlined text-slate-600">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full transition-all cursor-pointer active:scale-95">
+<span class="material-symbols-outlined text-slate-600">language</span>
+</button>
+<div class="h-10 w-10 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="User profile" data-alt="close-up portrait of a professional man with a friendly expression in soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc2FkMDLgZQs250Z1oZJ-FRX0HoKSbhGSJ3OIjx94UjkLj-x-XCuFdg65V06ZJLN3h4SFWmx8u1LreBm-7GPq-hZEhr4N6j-nUVe6R-42pJMuP1CuOUJ_uk7_HOyHICilgEZPf4maqNWUR1TbPF8jmZXGptgfMWtG7bRWfYMkLaD6yXZ9NYf_R1g-3I-gQNtWNYlSgbSkIW1m_CwZ2YcDsfF5jIFyzvrXvPB1GA6KU4OPUilO1TuZm8xJdl6roBAWXehLesn4tCB_2"/>
+</div>
+</div>
+</div>
+<div class="bg-slate-100/50 dark:bg-slate-800/50 h-[1px] w-full absolute bottom-0"></div>
+</nav>
+<main class="pt-28 pb-20 px-8 max-w-[1440px] mx-auto min-h-[calc(100vh-80px)]">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Left Column: Trip Summary -->
+<section class="lg:col-span-5 flex flex-col gap-8">
+<div class="relative group">
+<div class="overflow-hidden rounded-lg aspect-[4/5] shadow-sm">
+<img alt="Grand Horizon Resort" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="luxury boutique hotel exterior with white architecture and lush Mediterranean gardens at twilight with warm interior lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHvh-GeRCBlY9RraslJuE2ty325MB1gmiHO4QPFOzifL0BBK69a7x3Gw2R3tepUIqr-jcGrn3M64rLsFxYnX9MYhy0LfhztKGQHC41FYoDP2Ux0p_WFkwYjIl2LnNT7XFcFfvLjE_V6Z2ioLAnAo_5wVNoldUakXuZI-ClhuY45Egr3MnA8qvodmcwSKo3jrHl2tfFI1OdvzTnM9Pe8h8MxbFN8FhHyNPBcb1duC189lW4BeCrnIihuXnP0_8QEoM7cclFqYT5bbnc"/>
+</div>
+<!-- Glassmorphic Overlay -->
+<div class="absolute bottom-6 left-6 right-6 bg-white/80 backdrop-blur-md p-6 rounded-md shadow-lg border border-white/20">
+<span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-fixed-variant text-[10px] font-bold tracking-widest uppercase rounded-full mb-3">Verified Stay</span>
+<h1 class="text-3xl font-headline font-bold text-primary tracking-tight mb-1">Grand Horizon Resort &amp; Spa</h1>
+<p class="text-on-surface-variant font-medium">Santorini, Greece</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-lg space-y-6">
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed">calendar_today</span>
+</div>
+<div>
+<p class="text-label-sm font-bold uppercase tracking-wider text-outline">Trip Dates</p>
+<p class="text-lg font-semibold text-primary">Oct 12 — Oct 18, 2024</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 rounded-full bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed">history</span>
+</div>
+<div>
+<p class="text-lg font-bold text-primary">You stayed here 2 days ago</p>
+<p class="text-on-surface-variant">Your memories are still fresh.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: Interactive Review Form -->
+<section class="lg:col-span-7 bg-surface-container-lowest p-10 lg:p-14 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="max-w-2xl mx-auto space-y-12">
+<!-- Star Rating -->
+<div class="text-center space-y-4">
+<h2 class="text-2xl font-headline font-bold text-primary">How was your overall experience?</h2>
+<div class="flex justify-center gap-2">
+<button class="group p-2 focus:outline-none">
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed-dim transition-all group-hover:scale-125" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="group p-2 focus:outline-none">
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed-dim transition-all group-hover:scale-125" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="group p-2 focus:outline-none">
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed-dim transition-all group-hover:scale-125" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="group p-2 focus:outline-none">
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed-dim transition-all group-hover:scale-125" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="group p-2 focus:outline-none">
+<span class="material-symbols-outlined text-4xl text-outline-variant transition-all group-hover:scale-125 hover:text-tertiary-fixed-dim">star</span>
+</button>
+</div>
+</div>
+<!-- Amenities Check -->
+<div class="bg-surface-container rounded-lg p-8 space-y-6">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-on-tertiary-container text-3xl">lightbulb</span>
+<div class="space-y-1">
+<h3 class="text-lg font-bold text-primary">How was your stay?</h3>
+<p class="text-on-surface-variant leading-relaxed">We noticed this property offers a <span class="font-semibold text-primary">Full-Service Spa</span> and <span class="font-semibold text-primary">Airport Shuttle</span>. Did you use either of these?</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<button class="flex items-center justify-between px-6 py-5 bg-surface-container-lowest rounded-md border border-outline-variant/30 hover:border-primary hover:bg-primary-fixed transition-all group cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">spa</span>
+<span class="font-semibold text-primary">The Spa</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary">add_circle</span>
+</button>
+<button class="flex items-center justify-between px-6 py-5 bg-surface-container-lowest rounded-md border border-outline-variant/30 hover:border-primary hover:bg-primary-fixed transition-all group cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">airport_shuttle</span>
+<span class="font-semibold text-primary">Airport Shuttle</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary">add_circle</span>
+</button>
+</div>
+</div>
+<!-- Voice Text Area -->
+<div class="space-y-4">
+<label class="block text-lg font-bold text-primary">Share details of your journey...</label>
+<div class="relative">
+<textarea class="w-full min-h-[200px] p-6 bg-surface-container-low border-none focus:ring-2 focus:ring-primary rounded-md text-on-surface placeholder:text-outline/60 resize-none font-body text-lg leading-relaxed" placeholder="Describe the atmosphere, the service, or that one moment that made the trip special..."></textarea>
+<div class="absolute bottom-4 right-4 flex items-center gap-3">
+<button class="h-12 w-12 flex items-center justify-center bg-primary text-white rounded-full shadow-lg hover:scale-105 active:scale-95 transition-all group">
+<span class="material-symbols-outlined">mic</span>
+<!-- Tooltip pulse effect -->
+<span class="absolute -top-12 right-0 bg-primary text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-widest whitespace-nowrap">Voice Input</span>
+</button>
+</div>
+</div>
+</div>
+<div class="pt-6">
+<button class="w-full py-5 bg-primary-container text-white text-lg font-bold rounded-full hover:bg-primary transition-all active:scale-95 shadow-md">
+                            Post My Review
+                        </button>
+<p class="text-center text-label-sm text-outline mt-4">By posting, you agree to our Content Guidelines and Terms of Service.</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-900 w-full py-12 px-8 border-t border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="font-bold text-lg text-blue-900 dark:text-white">Rate Genie</div>
+<div class="flex flex-wrap justify-center gap-8 font-['Be_Vietnam_Pro'] text-sm text-slate-600 dark:text-slate-400">
+<a class="text-slate-500 hover:text-blue-700 dark:hover:text-blue-300 transition-all underline decoration-blue-900/20 dark:decoration-blue-200/20" href="#">About Us</a>
+<a class="text-slate-500 hover:text-blue-700 dark:hover:text-blue-300 transition-all underline decoration-blue-900/20 dark:decoration-blue-200/20" href="#">Terms of Service</a>
+<a class="text-slate-500 hover:text-blue-700 dark:hover:text-blue-300 transition-all underline decoration-blue-900/20 dark:decoration-blue-200/20" href="#">Privacy Policy</a>
+<a class="text-slate-500 hover:text-blue-700 dark:hover:text-blue-300 transition-all underline decoration-blue-900/20 dark:decoration-blue-200/20" href="#">Accessibility</a>
+<a class="text-slate-500 hover:text-blue-700 dark:hover:text-blue-300 transition-all underline decoration-blue-900/20 dark:decoration-blue-200/20" href="#">Cookie Settings</a>
+</div>
+<p class="font-['Be_Vietnam_Pro'] text-sm text-slate-600 dark:text-slate-400">© 2024 Voyager Curated Travels. All rights reserved.</p>
+</div>
+</footer>
+</body></html>
