@@ -39,7 +39,6 @@ def generate_questions_endpoint(payload: GenerateQuestionsRequest) -> GenerateQu
     scored = score_topics(
         property_row=property_row,
         reviews=reviews,
-        current_review_text=payload.review_text or "",
         renovation_date=payload.renovation_date,
     )
     top_gaps = [
@@ -62,15 +61,15 @@ def generate_questions_endpoint(payload: GenerateQuestionsRequest) -> GenerateQu
         property_id=payload.property_id,
         property_row=property_row,
         top_gaps=top_gaps,
-        current_review_text=payload.review_text or "",
-        current_review_title=payload.review_title or "",
+        current_review_text="",
+        current_review_title="",
         recent_reviews=reviews,
     )
-    return GenerateQuestionsResponse(
-        property_id=payload.property_id,
-        gaps=top_gaps,
-        questions=[GapQuestion(**question) for question in questions_payload],
-    )
+    simplified_questions = [
+        {"id": question.get("id", f"q{index}"), "question": question["question"]}
+        for index, question in enumerate(questions_payload[:2], start=1)
+    ]
+    return GenerateQuestionsResponse(questions=[GapQuestion(**question) for question in simplified_questions])
 
 
 @app.post("/submit-responses", response_model=SubmitResponsesResponse)

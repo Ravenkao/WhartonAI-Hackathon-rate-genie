@@ -39,13 +39,8 @@ def _fallback_questions(top_gaps: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for index, gap in enumerate(top_gaps[:2], start=1):
         questions.append(
             {
-                "rank": index,
-                "topic": gap["topic"],
-                "score": gap["score"],
-                "reason": gap["reason"],
+                "id": f"q{index}",
                 "question": gap["evidence"]["question_hint"],
-                "answer_type": "short_text",
-                "expected_update_fields": gap["evidence"]["fields"],
             }
         )
     return questions
