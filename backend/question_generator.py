@@ -80,6 +80,10 @@ def generate_questions(
                     "Return JSON only with this exact shape: "
                     '{"questions":[{"id":"q1","question":"..."},{"id":"q2","question":"..."}]}. '
                     "Questions must be short, concrete, and specific to each selected topic. "
+                    "Avoid open-ended phrasing like 'how was', 'what did', 'can you describe', or 'tell us'. "
+                    "Ask single-intent yes/no or simple confirmation questions only. "
+                    "Do not ask two-part questions. Avoid using 'and' to combine multiple asks. "
+                    "Do not combine availability with price, fees, quality, or detailed policy in the same question. "
                     "Avoid the phrase 'actually able to check in'.\n"
                     f"{user_payload}"
                 ),

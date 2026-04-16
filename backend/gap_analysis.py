@@ -16,7 +16,7 @@ TOPIC_CONFIG: dict[str, dict[str, Any]] = {
         "importance": 5.0,
         "decay_rate": 0.75,
         "answerability": 5.0,
-        "question_hint": "Was the check-in process smooth when you arrived?",
+        "question_hint": "Was check-in smooth when you arrived?",
     },
     "check_out": {
         "fields": ["check_out_time", "check_out_policy"],
@@ -24,7 +24,7 @@ TOPIC_CONFIG: dict[str, dict[str, Any]] = {
         "importance": 4.0,
         "decay_rate": 0.55,
         "answerability": 4.0,
-        "question_hint": "What time did checkout happen, and were there any checkout rules or fees?",
+        "question_hint": "Was checkout straightforward?",
     },
     "pets": {
         "fields": ["pet_policy"],
@@ -32,7 +32,7 @@ TOPIC_CONFIG: dict[str, dict[str, Any]] = {
         "importance": 5.0,
         "decay_rate": 0.60,
         "answerability": 4.0,
-        "question_hint": "Did the property allow pets during your stay?",
+        "question_hint": "Were pets allowed during your stay?",
     },
     "parking": {
         "fields": ["property_amenity_parking"],
@@ -40,7 +40,7 @@ TOPIC_CONFIG: dict[str, dict[str, Any]] = {
         "importance": 5.0,
         "decay_rate": 0.70,
         "answerability": 5.0,
-        "question_hint": "Was parking available, and was it free or paid?",
+        "question_hint": "Was parking available during your stay?",
     },
     "wifi": {
         "fields": ["property_amenity_internet"],
@@ -48,7 +48,7 @@ TOPIC_CONFIG: dict[str, dict[str, Any]] = {
         "importance": 5.0,
         "decay_rate": 0.85,
         "answerability": 5.0,
-        "question_hint": "How reliable was the Wi-Fi in your room?",
+        "question_hint": "Was the Wi-Fi reliable in your room?",
     },
     "breakfast": {
         "fields": ["property_amenity_food_and_drink"],
@@ -56,7 +56,7 @@ TOPIC_CONFIG: dict[str, dict[str, Any]] = {
         "importance": 4.0,
         "decay_rate": 0.70,
         "answerability": 5.0,
-        "question_hint": "Was breakfast included, paid, or unavailable during your stay?",
+        "question_hint": "Was breakfast available during your stay?",
     },
     "accessibility": {
         "fields": ["property_amenity_accessibility"],
@@ -64,7 +64,7 @@ TOPIC_CONFIG: dict[str, dict[str, Any]] = {
         "importance": 4.0,
         "decay_rate": 0.45,
         "answerability": 3.0,
-        "question_hint": "Did the accessibility details match what you found on site?",
+        "question_hint": "Did the accessibility details match the property listing?",
     },
     "children_extra_beds": {
         "fields": ["children_and_extra_bed_policy", "property_amenity_family_friendly"],
@@ -72,7 +72,7 @@ TOPIC_CONFIG: dict[str, dict[str, Any]] = {
         "importance": 4.0,
         "decay_rate": 0.65,
         "answerability": 4.0,
-        "question_hint": "Were cribs or extra beds available if needed?",
+        "question_hint": "Were family bedding options available if needed?",
     },
     "pool_spa": {
         "fields": ["property_amenity_spa", "property_amenity_things_to_do"],
@@ -80,7 +80,7 @@ TOPIC_CONFIG: dict[str, dict[str, Any]] = {
         "importance": 4.0,
         "decay_rate": 0.95,
         "answerability": 4.0,
-        "question_hint": "Were the pool or spa facilities open and in good condition?",
+        "question_hint": "Were the listed pool/spa facilities open?",
     },
 }
 
