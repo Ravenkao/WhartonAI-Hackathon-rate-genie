@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#111a35",
+                    "on-surface": "#1a1c1c",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-surface-variant": "#434651",
+                    "surface-tint": "#375ca8",
+                    "error-container": "#ffdad6",
+                    "outline": "#747782",
+                    "on-background": "#1a1c1c",
+                    "surface-dim": "#dadada",
+                    "surface-container-low": "#f3f3f3",
+                    "on-primary-fixed": "#001945",
+                    "tertiary-container": "#4f3400",
+                    "on-tertiary-fixed": "#281800",
+                    "surface-container": "#eeeeee",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#d9e2ff",
+                    "surface-variant": "#e2e2e2",
+                    "secondary-fixed-dim": "#bdc5e9",
+                    "background": "#f9f9f9",
+                    "inverse-surface": "#2f3131",
+                    "on-primary-container": "#7fa1f2",
+                    "on-primary-fixed-variant": "#1a438e",
+                    "tertiary-fixed-dim": "#ffba3f",
+                    "tertiary-fixed": "#ffdeae",
+                    "surface-container-high": "#e8e8e8",
+                    "surface": "#f9f9f9",
+                    "on-secondary-container": "#555e7d",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#332000",
+                    "primary-fixed-dim": "#b0c6ff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#604100",
+                    "primary-container": "#003580",
+                    "surface-bright": "#f9f9f9",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#b0c6ff",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c4c6d3",
+                    "inverse-on-surface": "#f1f1f1",
+                    "surface-container-highest": "#e2e2e2",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#d0d9fd",
+                    "secondary": "#555d7c",
+                    "on-tertiary-container": "#d99600",
+                    "on-secondary-fixed-variant": "#3d4663",
+                    "primary": "#002155"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Be Vietnam Pro"],
+                    "body": ["Be Vietnam Pro"],
+                    "label": ["Be Vietnam Pro"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-confetti-gradient {
+            background: radial-gradient(circle at 20% 30%, #d9e2ff 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, #ffdeae 0%, transparent 40%),
+                        radial-gradient(circle at 50% 50%, #f9f9f9 0%, #f3f3f3 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased overflow-x-hidden min-h-screen">
+<!-- Top Navigation Anchor (Suppressed based on Transactional Rule but provided for structural hierarchy as a tiny close button) -->
+<header class="flex items-center justify-between px-6 h-16 w-full fixed top-0 z-50">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold text-blue-900 font-headline tracking-tight">Rate Genie</span>
+</div>
+<button class="p-2 rounded-full hover:bg-gray-100 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="close">close</span>
+</button>
+</header>
+<main class="min-h-screen pt-20 pb-32 flex flex-col items-center justify-center relative overflow-hidden bg-confetti-gradient">
+<!-- Background Accents -->
+<div class="absolute top-1/4 -right-20 w-64 h-64 bg-primary-fixed-dim/20 blur-3xl rounded-full"></div>
+<div class="absolute bottom-1/4 -left-20 w-64 h-64 bg-tertiary-fixed/30 blur-3xl rounded-full"></div>
+<!-- Success Core Content -->
+<div class="w-full max-w-xl px-6 flex flex-col items-center text-center relative z-10">
+<!-- Success Icon with Glassmorphism Layer -->
+<div class="mb-8 relative">
+<div class="absolute inset-0 bg-primary-container/10 blur-xl rounded-full scale-150"></div>
+<div class="w-24 h-24 bg-primary-container text-on-primary flex items-center justify-center rounded-full relative z-10 shadow-lg">
+<span class="material-symbols-outlined text-5xl" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Headline -->
+<h1 class="font-headline text-4xl md:text-5xl font-extrabold tracking-tight text-primary mb-4">
+                Thank you for your review!
+            </h1>
+<!-- Impact Message -->
+<p class="text-on-surface-variant text-lg md:text-xl leading-relaxed mb-12 max-w-md">
+                Your review will help over <span class="font-bold text-primary">200 travelers</span> make better booking decisions, including 100+ <span class="text-on-secondary-fixed-variant">Expedia Silver</span> members.
+            </p>
+<!-- Visual Gamification: Traveler Influence Bento -->
+<div class="w-full grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+<!-- Influence Card -->
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col items-start text-left border border-outline-variant/15">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 bg-tertiary-fixed rounded-md flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant" data-icon="stars">stars</span>
+</div>
+<span class="font-headline font-bold text-on-surface">Influence</span>
+</div>
+<div class="flex items-baseline gap-1 mb-2">
+<span class="text-3xl font-extrabold text-primary">482</span>
+<span class="text-label-sm font-medium uppercase tracking-wider text-on-surface-variant/60">Points</span>
+</div>
+<div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim w-3/4 rounded-full"></div>
+</div>
+<p class="mt-3 text-sm text-on-surface-variant">Top 15% of Rate Genie Guides</p>
+</div>
+<!-- Global Impact Badge Card -->
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col items-center justify-center text-center border border-outline-variant/15 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2">
+<span class="material-symbols-outlined text-primary/10 text-6xl rotate-12" data-icon="travel_explore">travel_explore</span>
+</div>
+<div class="mb-2">
+<span class="label-sm bg-secondary-container text-on-secondary-fixed-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Global Impact</span>
+</div>
+<span class="font-headline font-extrabold text-2xl text-on-surface mb-1">Elite Genie</span>
+<p class="text-sm text-on-surface-variant">Unlocked: Silver Contributor</p>
+<div class="mt-4 flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="profile portrait of a smiling young woman in natural outdoor lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZtIhdGcoTL1OlKhHhFn7pTYT14kecXUlIExrFzmEEmtNd0h8F0tNsctPqJ_W9CNqdU4yhSi-mfZx6scQFzihx2ipdq-Ay7YzN2DNrFVjOVFRtt_dBwSSFRUGTbSUJQSM7_GtEw4XiPVYb04q47kk8z0P-iNKCNN9C-AFCmxOYO1k9hfOlv0hji0POSEI25cbvN2_RBT5ZeXtMrZOPb_mML1QW8OnTd1ScDQrA-4tODACI7STLNf23qlLrXDknmUkkcx5Qn4hAF0vc"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="close up headshot of a man with a beard smiling warmly" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfZ_-eiyhqwqLRVZO_d2F-6A1E4ktuPYXI27jTUZFDKjTgnd8dX4CR6rloMMmoaxwpHIo5lrXDVByUWsA8mOj8jy87JAGTPggOO9ggfozhV_ffyKT3TeutqGsKLIfvMLYa3zY5oj-xg6RMfF2AC5qT3wf9LZfYq_PFDgMZuc17WZmcuuC-vgzo27xiz5xNqEkIRTObGDcDvFzCgUlGMFA81WDU6CNTDYYyrFFhnJyXoRXi9Ev4H3VKUeGv8anbhQzRZkJIfTjnYD06"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="lifestyle portrait of a woman laughing with soft focus background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXxXHKn-yfj1ZZlXIR0Jhbk45uEGDki5Ba0ItwgE70wzwkK58YDMrx8H-Oq-yaOcSyZLTkfP2akm6I1s_XMSMlc1Mx0MsGA_w42flNxOaIUByClYuLCJIMF5djfj605HCNHH2rbo20AZNwYmk9ulNMpD0PkmunJKxSOCZHuW37j4VE6QOWDYWQogqZ5tMznhUpQk9JIZvL1y-8OjLLeF-djCAlkJAdWA0lgICnyANeA87jkP-oZPZVUb6-LsKKI-wHfJNju-cMFu1k"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-primary-fixed flex items-center justify-center text-[10px] font-bold text-on-primary-fixed-variant">+12</div>
+</div>
+</div>
+</div>
+<!-- Action Cluster -->
+<div class="flex flex-col sm:flex-row gap-4 w-full justify-center">
+<button class="bg-primary-container text-on-primary px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+                    View your review
+                </button>
+<button class="bg-surface-container-lowest text-primary px-8 py-4 rounded-full font-bold text-lg border border-outline-variant/30 hover:bg-surface-container-low active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                    Return to trips
+                </button>
+</div>
+</div>
+<!-- Celebratory Visual Flourish (Editorial Style) -->
+<div class="absolute bottom-10 left-10 hidden md:block w-48 h-64 rounded-lg overflow-hidden -rotate-6 shadow-2xl border-4 border-white">
+<img class="w-full h-full object-cover" data-alt="dreamy evening view of the Eiffel Tower through cherry blossoms with soft twilight glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb2YKck_bd5nlXUp_0Bme1yHLzEErZWswdgP3cE_1RRIQcV1HL4LLwgqpcxc0L57IhHto_TyWpOKfVNbhTfRd9MJgR6bd0h4c7NUeohm035kFjDgSYejK_jed1oD9E_Sw6bB36kKDEVAJNKAOIDz_1izplS6vF8dh_OgHlV4d5ZgGIGu4Bb_JZx2S2PUQYJDsC7QoaoaJ9dS27KlOlhSfBB7kZcaQaWaWuekLhiOAAKHRKcQZ6zbrvAFnKX-pcZwBPmPk6uUwZXI0Q"/>
+</div>
+<div class="absolute top-40 right-10 hidden lg:block w-32 h-32 rounded-full overflow-hidden rotate-12 shadow-xl border-4 border-white">
+<img class="w-full h-full object-cover" data-alt="scenic view of Venice canals with historic buildings and a gondola in bright daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsWCMU_LWvphn9FPZDycajEB7m1nZwmqXwJ0k8EwzN_vyIaSOjM7JOtptST3Kh41ChwMSr75ucu2n4EILMLNnh1aWFWhz5D2Elx2JxRN1jS3MhJ9CUD09tQ39Gjp3FHh9dI1NoSeN9vgTEaJ-yplDyOQJ4NzQk4A_uXqqKhXCBmdVrcPN11m4yqrVUxu8WxV8ow_tCRjssmhYcL8TVd-xM3KU2EojuHxLzIHUdzNcfFPUEK0RdCgyv7EWorTXiclG8SXwTGXRiWdws"/>
+</div>
+</main>
+<!-- Bottom Nav (Suppressed for focused confirmation, but maintaining structure) -->
+<!-- The prompt indicated confirmation screen, which typically hides primary nav to focus on the outcome. -->
+</body></html>
