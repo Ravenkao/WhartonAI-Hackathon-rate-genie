@@ -148,7 +148,9 @@ def generate_questions(
                 continue
             selected_gap = top_gaps[index - 1]
             question_text = question["question"]
-            if selected_gap.get("evidence", {}).get("group") == "service":
+            # Keep UI type and wording aligned. OpenAI may rewrite a yes/no
+            # availability question as a satisfaction question, which breaks FE.
+            if selected_gap.get("evidence", {}).get("group") in {"policy", "amenity", "service"}:
                 question_text = selected_gap["evidence"]["question_hint"]
             normalized.append(
                 {
