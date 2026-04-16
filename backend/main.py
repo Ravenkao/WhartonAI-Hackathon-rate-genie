@@ -1,3 +1,5 @@
+import random
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -23,6 +25,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+TOP_FIVE_SELECTION_WEIGHTS = [0.40, 0.30, 0.15, 0.10, 0.05]
+
 
 @app.get("/health")
 def healthcheck() -> dict[str, str]:
@@ -45,6 +49,21 @@ def _serialize_gap(item) -> dict:
     }
 
 
+def _select_weighted_gaps(scored_items, limit: int = 2) -> list[dict]:
+    candidate_items = scored_items[: len(TOP_FIVE_SELECTION_WEIGHTS)]
+    candidate_weights = TOP_FIVE_SELECTION_WEIGHTS[: len(candidate_items)]
+    selected = []
+
+    while candidate_items and len(selected) < limit:
+        picked = random.choices(candidate_items, weights=candidate_weights, k=1)[0]
+        picked_index = candidate_items.index(picked)
+        selected.append(_serialize_gap(picked))
+        del candidate_items[picked_index]
+        del candidate_weights[picked_index]
+
+    return selected
+
+
 @app.post("/generate-questions", response_model=GenerateQuestionsResponse)
 def generate_questions_endpoint(payload: GenerateQuestionsRequest) -> GenerateQuestionsResponse:
     try:
@@ -57,7 +76,7 @@ def generate_questions_endpoint(payload: GenerateQuestionsRequest) -> GenerateQu
         reviews=reviews,
         renovation_date=payload.renovation_date,
     )
-    top_gaps = [_serialize_gap(item) for item in scored[:2]]
+    top_gaps = _select_weighted_gaps(scored, limit=2)
     questions_payload = generate_questions(
         property_id=payload.property_id,
         property_row=property_row,
