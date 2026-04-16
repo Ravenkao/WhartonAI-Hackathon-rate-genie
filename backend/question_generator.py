@@ -17,6 +17,14 @@ def _clean_question_text(question: str, question_type: str) -> str:
     question = re.sub(r"\s*\([^)]*(?:1\s*[-–]\s*5|one\s+to\s+five|poor|excellent)[^)]*\)", "", question, flags=re.IGNORECASE)
     question = re.sub(r"\b(?:on\s+a\s+)?(?:1\s*[-–]\s*5|one\s+to\s+five)\s+scale,?\s*", "", question, flags=re.IGNORECASE)
     question = re.sub(r"\bfrom\s+1\s*(?:to|-|–)\s*5,?\s*", "", question, flags=re.IGNORECASE)
+    if re.search(r"listed check-?in (?:window|time).*match", question, flags=re.IGNORECASE):
+        question = "Was check-in available when you arrived?"
+    if re.search(r"match your arrival", question, flags=re.IGNORECASE):
+        question = "Was check-in available when you arrived?"
+    if re.search(r"listed check-?out (?:window|time).*match", question, flags=re.IGNORECASE):
+        question = "Was checkout available when you needed it?"
+    if re.search(r"match your stay", question, flags=re.IGNORECASE):
+        question = "Was checkout available when you needed it?"
     question = question.strip()
     if question_type == "scale":
         question = question.replace("how often did housekeeping clean your room", "how satisfied were you with housekeeping")
@@ -119,6 +127,10 @@ def generate_questions(
                     "Never mention '1-5', 'one to five', 'scale', or parenthetical rating labels. "
                     "For service topics, ask about satisfaction/helpfulness/quality, not frequency. "
                     "Do not begin service questions with 'Rate'. "
+                    "Do not ask travelers to compare against a listed check-in/check-out window. "
+                    "Avoid phrases like 'listed check-in window', 'match your arrival', or 'match your stay'. "
+                    "For check-in, prefer 'Was check-in available when you arrived?'. "
+                    "For check-out, prefer 'Was checkout available when you needed it?'. "
                     "Avoid the phrase 'actually able to check in'.\n"
                     f"{user_payload}"
                 ),

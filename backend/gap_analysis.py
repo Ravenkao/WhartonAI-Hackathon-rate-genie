@@ -17,7 +17,7 @@ TOPIC_CONFIG: dict[str, dict[str, Any]] = {
         "importance": 5.0,
         "decay_rate": 0.75,
         "answerability": 5.0,
-        "question_hint": "Did the listed check-in time match your arrival experience?",
+        "question_hint": "Was check-in available when you arrived?",
     },
     "check_out": {
         "group": "policy",
@@ -26,7 +26,7 @@ TOPIC_CONFIG: dict[str, dict[str, Any]] = {
         "importance": 4.0,
         "decay_rate": 0.55,
         "answerability": 4.0,
-        "question_hint": "Did the listed checkout time match your stay?",
+        "question_hint": "Was checkout available when you needed it?",
     },
     "pets": {
         "group": "policy",
