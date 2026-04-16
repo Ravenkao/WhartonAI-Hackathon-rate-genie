@@ -16,7 +16,7 @@ TOPIC_CONFIG: dict[str, dict[str, Any]] = {
         "importance": 5.0,
         "decay_rate": 0.75,
         "answerability": 5.0,
-        "question_hint": "What time were you actually able to check in, and was arrival straightforward?",
+        "question_hint": "Was the check-in process smooth when you arrived?",
     },
     "check_out": {
         "fields": ["check_out_time", "check_out_policy"],

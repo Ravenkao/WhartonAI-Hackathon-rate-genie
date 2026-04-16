@@ -79,7 +79,8 @@ def generate_questions(
                     "and one question for top_gaps[1]. Do not substitute different topics. "
                     "Return JSON only with this exact shape: "
                     '{"questions":[{"id":"q1","question":"..."},{"id":"q2","question":"..."}]}. '
-                    "Questions must be short, concrete, and specific to each selected topic.\n"
+                    "Questions must be short, concrete, and specific to each selected topic. "
+                    "Avoid the phrase 'actually able to check in'.\n"
                     f"{user_payload}"
                 ),
             },
