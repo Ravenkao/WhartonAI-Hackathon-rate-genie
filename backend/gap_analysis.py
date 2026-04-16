@@ -107,7 +107,7 @@ TOPIC_CONFIG: dict[str, dict[str, Any]] = {
         "importance": 3.5,
         "decay_rate": 0.85,
         "answerability": 5.0,
-        "question_hint": "How was the housekeeping service?",
+        "question_hint": "How satisfied were you with housekeeping?",
     },
 }
 

@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from typing import Any
 
 from openai import OpenAI
@@ -9,6 +10,27 @@ from backend.data_loader import load_question_spec
 
 def _question_type_for_gap(gap: dict[str, Any]) -> str:
     return "scale" if gap.get("evidence", {}).get("group") == "service" else "yes_no"
+
+
+def _clean_question_text(question: str, question_type: str) -> str:
+    question = re.sub(r"\s+", " ", question).strip()
+    question = re.sub(r"\s*\([^)]*(?:1\s*[-–]\s*5|one\s+to\s+five|poor|excellent)[^)]*\)", "", question, flags=re.IGNORECASE)
+    question = re.sub(r"\b(?:on\s+a\s+)?(?:1\s*[-–]\s*5|one\s+to\s+five)\s+scale,?\s*", "", question, flags=re.IGNORECASE)
+    question = re.sub(r"\bfrom\s+1\s*(?:to|-|–)\s*5,?\s*", "", question, flags=re.IGNORECASE)
+    question = question.strip()
+    if question_type == "scale":
+        question = question.replace("how often did housekeeping clean your room", "how satisfied were you with housekeeping")
+        question = question.replace("How often did housekeeping clean your room", "How satisfied were you with housekeeping")
+        if re.search(r"\brate\b.*housekeeping", question, flags=re.IGNORECASE):
+            question = "How satisfied were you with housekeeping?"
+        elif re.search(r"\brate\b.*front desk", question, flags=re.IGNORECASE):
+            question = "How helpful was the front desk?"
+        question = re.sub(r"\brate\s+", "", question, flags=re.IGNORECASE)
+    question = re.sub(r"\s+([?.!])", r"\1", question)
+    question = re.sub(r"\s{2,}", " ", question).strip()
+    if question and question[-1] not in "?!.":
+        question += "?"
+    return question
 
 
 def _build_user_payload(
@@ -45,7 +67,10 @@ def _fallback_questions(top_gaps: list[dict[str, Any]]) -> list[dict[str, Any]]:
             {
                 "id": f"q{index}",
                 "type": _question_type_for_gap(gap),
-                "question": gap["evidence"]["question_hint"],
+                "question": _clean_question_text(
+                    gap["evidence"]["question_hint"],
+                    _question_type_for_gap(gap),
+                ),
             }
         )
     return questions
@@ -91,6 +116,9 @@ def generate_questions(
                     "Do not combine availability with price, fees, quality, or detailed policy in the same question. "
                     "Prefer questions that validate listing accuracy or amenity availability over general experience quality. "
                     "Avoid bland wording when a more specific listing-validation question is possible. "
+                    "Never mention '1-5', 'one to five', 'scale', or parenthetical rating labels. "
+                    "For service topics, ask about satisfaction/helpfulness/quality, not frequency. "
+                    "Do not begin service questions with 'Rate'. "
                     "Avoid the phrase 'actually able to check in'.\n"
                     f"{user_payload}"
                 ),
@@ -110,7 +138,10 @@ def generate_questions(
                 {
                     "id": f"q{index}",
                     "type": _question_type_for_gap(top_gaps[index - 1]),
-                    "question": question["question"],
+                    "question": _clean_question_text(
+                        question["question"],
+                        _question_type_for_gap(top_gaps[index - 1]),
+                    ),
                 }
             )
         return normalized or _fallback_questions(top_gaps)
