@@ -50,18 +50,32 @@ def _serialize_gap(item) -> dict:
 
 
 def _select_weighted_gaps(scored_items, limit: int = 2) -> list[dict]:
-    candidate_items = scored_items[: len(TOP_FIVE_SELECTION_WEIGHTS)]
-    candidate_weights = TOP_FIVE_SELECTION_WEIGHTS[: len(candidate_items)]
-    selected = []
+    def pick_from_group(groups: set[str]):
+        candidates = [
+            item for item in scored_items if item.evidence.get("group") in groups
+        ][: len(TOP_FIVE_SELECTION_WEIGHTS)]
+        if not candidates:
+            return None
+        weights = TOP_FIVE_SELECTION_WEIGHTS[: len(candidates)]
+        return random.choices(candidates, weights=weights, k=1)[0]
 
-    while candidate_items and len(selected) < limit:
-        picked = random.choices(candidate_items, weights=candidate_weights, k=1)[0]
-        picked_index = candidate_items.index(picked)
-        selected.append(_serialize_gap(picked))
-        del candidate_items[picked_index]
-        del candidate_weights[picked_index]
+    selected_items = []
+    policy_or_amenity = pick_from_group({"policy", "amenity"})
+    if policy_or_amenity:
+        selected_items.append(policy_or_amenity)
 
-    return selected
+    service = pick_from_group({"service"})
+    if service and service not in selected_items:
+        selected_items.append(service)
+
+    if len(selected_items) < limit:
+        for item in scored_items:
+            if item not in selected_items:
+                selected_items.append(item)
+            if len(selected_items) == limit:
+                break
+
+    return [_serialize_gap(item) for item in selected_items[:limit]]
 
 
 @app.post("/generate-questions", response_model=GenerateQuestionsResponse)
@@ -86,7 +100,11 @@ def generate_questions_endpoint(payload: GenerateQuestionsRequest) -> GenerateQu
         recent_reviews=reviews,
     )
     simplified_questions = [
-        {"id": question.get("id", f"q{index}"), "question": question["question"]}
+        {
+            "id": question.get("id", f"q{index}"),
+            "type": question["type"],
+            "question": question["question"],
+        }
         for index, question in enumerate(questions_payload[:2], start=1)
     ]
     return GenerateQuestionsResponse(questions=[GapQuestion(**question) for question in simplified_questions])
@@ -128,9 +146,11 @@ def submit_responses_endpoint(payload: SubmitResponsesRequest) -> SubmitResponse
     ]
     packaged_after = [
         {
-            "topic": item.topic,
+            "question_id": item.question_id,
+            "type": item.type,
+            "answer": item.answer,
             "raw_text": item.raw_text,
-            "date": item.submitted_at.isoformat(),
+            "date": item.submitted_at.isoformat() if item.submitted_at else None,
         }
         for item in payload.responses
     ]

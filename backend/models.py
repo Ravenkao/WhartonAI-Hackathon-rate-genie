@@ -13,6 +13,7 @@ class GenerateQuestionsRequest(BaseModel):
 
 class GapQuestion(BaseModel):
     id: str
+    type: str
     question: str
 
 
@@ -21,9 +22,11 @@ class GenerateQuestionsResponse(BaseModel):
 
 
 class SubmitResponseItem(BaseModel):
-    topic: str
+    question_id: str
+    type: str
+    answer: str | int | float | bool
     raw_text: str
-    submitted_at: date
+    submitted_at: date | None = None
 
 
 class SubmitResponsesRequest(BaseModel):

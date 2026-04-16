@@ -7,6 +7,10 @@ from openai import OpenAI
 from backend.data_loader import load_question_spec
 
 
+def _question_type_for_gap(gap: dict[str, Any]) -> str:
+    return "scale" if gap.get("evidence", {}).get("group") == "service" else "yes_no"
+
+
 def _build_user_payload(
     property_id: str,
     property_row: dict[str, Any],
@@ -40,6 +44,7 @@ def _fallback_questions(top_gaps: list[dict[str, Any]]) -> list[dict[str, Any]]:
         questions.append(
             {
                 "id": f"q{index}",
+                "type": _question_type_for_gap(gap),
                 "question": gap["evidence"]["question_hint"],
             }
         )
@@ -78,12 +83,14 @@ def generate_questions(
                     "Use the provided ranked gaps exactly. Ask one question for top_gaps[0] "
                     "and one question for top_gaps[1]. Do not substitute different topics. "
                     "Return JSON only with this exact shape: "
-                    '{"questions":[{"id":"q1","question":"..."},{"id":"q2","question":"..."}]}. '
+                    '{"questions":[{"id":"q1","type":"yes_no","question":"..."},{"id":"q2","type":"scale","question":"..."}]}. '
                     "Questions must be short, concrete, and specific to each selected topic. "
                     "Avoid open-ended phrasing like 'how was', 'what did', 'can you describe', or 'tell us'. "
                     "Ask single-intent yes/no or simple confirmation questions only. "
                     "Do not ask two-part questions. Avoid using 'and' to combine multiple asks. "
                     "Do not combine availability with price, fees, quality, or detailed policy in the same question. "
+                    "Prefer questions that validate listing accuracy or amenity availability over general experience quality. "
+                    "Avoid bland wording when a more specific listing-validation question is possible. "
                     "Avoid the phrase 'actually able to check in'.\n"
                     f"{user_payload}"
                 ),
@@ -99,7 +106,13 @@ def generate_questions(
         for index, question in enumerate(questions[:2], start=1):
             if not question.get("question"):
                 continue
-            normalized.append({"id": f"q{index}", "question": question["question"]})
+            normalized.append(
+                {
+                    "id": f"q{index}",
+                    "type": _question_type_for_gap(top_gaps[index - 1]),
+                    "question": question["question"],
+                }
+            )
         return normalized or _fallback_questions(top_gaps)
     except json.JSONDecodeError:
         return _fallback_questions(top_gaps)
