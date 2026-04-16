@@ -75,8 +75,11 @@ def generate_questions(
             {
                 "role": "user",
                 "content": (
-                    "Use the provided property context and ranked gaps. "
-                    "Return JSON only, with 1-2 questions that focus on the highest-value gaps.\n"
+                    "Use the provided ranked gaps exactly. Ask one question for top_gaps[0] "
+                    "and one question for top_gaps[1]. Do not substitute different topics. "
+                    "Return JSON only with this exact shape: "
+                    '{"questions":[{"id":"q1","question":"..."},{"id":"q2","question":"..."}]}. '
+                    "Questions must be short, concrete, and specific to each selected topic.\n"
                     f"{user_payload}"
                 ),
             },
@@ -86,6 +89,12 @@ def generate_questions(
     output_text = response.output_text.strip()
     try:
         payload = json.loads(output_text)
-        return payload.get("questions", _fallback_questions(top_gaps))
+        questions = payload.get("questions", _fallback_questions(top_gaps))
+        normalized = []
+        for index, question in enumerate(questions[:2], start=1):
+            if not question.get("question"):
+                continue
+            normalized.append({"id": f"q{index}", "question": question["question"]})
+        return normalized or _fallback_questions(top_gaps)
     except json.JSONDecodeError:
         return _fallback_questions(top_gaps)

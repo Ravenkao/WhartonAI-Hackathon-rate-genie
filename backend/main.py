@@ -29,6 +29,22 @@ def healthcheck() -> dict[str, str]:
     return {"status": "ok"}
 
 
+def _serialize_gap(item) -> dict:
+    return {
+        "topic": item.topic,
+        "score": item.final_score,
+        "reason": item.reason,
+        "layer_1_recency": item.layer_1_recency,
+        "layer_2_decay_multiplier": item.layer_2_decay_multiplier,
+        "layer_3_renovation_multiplier": item.layer_3_renovation_multiplier,
+        "missingness": item.missingness,
+        "conflict": item.conflict,
+        "answerability": item.answerability,
+        "review_relevance": item.review_relevance,
+        "evidence": item.evidence,
+    }
+
+
 @app.post("/generate-questions", response_model=GenerateQuestionsResponse)
 def generate_questions_endpoint(payload: GenerateQuestionsRequest) -> GenerateQuestionsResponse:
     try:
@@ -41,22 +57,7 @@ def generate_questions_endpoint(payload: GenerateQuestionsRequest) -> GenerateQu
         reviews=reviews,
         renovation_date=payload.renovation_date,
     )
-    top_gaps = [
-        {
-            "topic": item.topic,
-            "score": item.final_score,
-            "reason": item.reason,
-            "layer_1_recency": item.layer_1_recency,
-            "layer_2_decay_multiplier": item.layer_2_decay_multiplier,
-            "layer_3_renovation_multiplier": item.layer_3_renovation_multiplier,
-            "missingness": item.missingness,
-            "conflict": item.conflict,
-            "answerability": item.answerability,
-            "review_relevance": item.review_relevance,
-            "evidence": item.evidence,
-        }
-        for item in scored[:2]
-    ]
+    top_gaps = [_serialize_gap(item) for item in scored[:2]]
     questions_payload = generate_questions(
         property_id=payload.property_id,
         property_row=property_row,
@@ -70,6 +71,23 @@ def generate_questions_endpoint(payload: GenerateQuestionsRequest) -> GenerateQu
         for index, question in enumerate(questions_payload[:2], start=1)
     ]
     return GenerateQuestionsResponse(questions=[GapQuestion(**question) for question in simplified_questions])
+
+
+@app.get("/debug/gaps/{property_id}")
+def debug_gaps_endpoint(property_id: str) -> dict:
+    try:
+        property_row, reviews = get_property_context(property_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    scored = score_topics(property_row=property_row, reviews=reviews)
+    return {
+        "property_id": property_id,
+        "city": property_row.get("city"),
+        "country": property_row.get("country"),
+        "review_count": len(reviews),
+        "top_gaps": [_serialize_gap(item) for item in scored[:5]],
+    }
 
 
 @app.post("/submit-responses", response_model=SubmitResponsesResponse)
